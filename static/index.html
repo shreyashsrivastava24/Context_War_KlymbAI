@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Context War — evidence agent for campus placements</title>
+  <meta name="description" content="Thirty records, one question. Context War finds the five or fewer records that prove whether a student qualifies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Context War home"><span class="logo-mark">CW</span><span class="logo-slash">/</span>context war</a>
+    <nav class="nav-links">
+      <a href="#rules">Rules</a>
+      <a href="#how">How it works</a>
+      <a href="#playground">Playground</a>
+    </nav>
+    <span class="pill" id="ai-pill" title="Checking AI status"><i></i><b>checking…</b></span>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <p class="eyebrow reveal">Campus placement office · evidence agent</p>
+      <h1 class="hero-title" aria-label="Context War">
+        <span class="line"><span class="split">Context</span></span>
+        <span class="line indent"><span class="split">War</span><em class="hero-tag">≤5 records</em></span>
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-sub reveal">Thirty records. One question. The agent reads everything, throws out drafts, rumours and stale data,
+          and cites only the records that actually prove the answer.</p>
+        <div class="hero-cta reveal">
+          <a class="btn primary magnetic" href="#playground" data-cursor="Try"><span>Try the agent</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost magnetic" href="#how" data-cursor="Read"><span>How it works</span></a>
+        </div>
+      </div>
+      <ul class="hero-stats reveal">
+        <li><b data-count="30">0</b><span>records in</span></li>
+        <li><b data-count="5">0</b><span>max cited</span></li>
+        <li><b data-count="3">0</b><span>verdicts</span></li>
+        <li><b data-count="100">0</b><span>target score</span></li>
+      </ul>
+      <div class="scroll-cue"><span></span>scroll</div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee" aria-label="Core rules">
+      <div class="marquee-track">
+        <span>Final beats draft</span><i>✦</i><span>Corrections beat records</span><i>✦</i><span>Rumours are not evidence</span><i>✦</i><span>One disqualifier is enough</span><i>✦</i>
+        <span>Final beats draft</span><i>✦</i><span>Corrections beat records</span><i>✦</i><span>Rumours are not evidence</span><i>✦</i><span>One disqualifier is enough</span><i>✦</i>
+      </div>
+    </section>
+
+    <!-- RULES -->
+    <section class="rules" id="rules">
+      <div class="section-head reveal">
+        <p class="eyebrow">01 — The rules of war</p>
+        <h2>Four rules decide<br>what counts as proof.</h2>
+      </div>
+      <div class="rule-grid">
+        <article class="rule-card reveal tilt">
+          <span class="rule-no">A</span>
+          <h3>Final beats draft</h3>
+          <p>A final policy replaces its draft. The draft is read, then ignored.</p>
+          <div class="mini"><s>Draft · CGPA ≥ 7.5</s><b>Final · CGPA ≥ 7.0</b></div>
+        </article>
+        <article class="rule-card reveal tilt">
+          <span class="rule-no">B</span>
+          <h3>Corrections win</h3>
+          <p>An official correction replaces the earlier record. We cite the correction, not the mistake.</p>
+          <div class="mini"><s>CGPA 6.8</s><b>Corrected → 7.3</b></div>
+        </article>
+        <article class="rule-card reveal tilt">
+          <span class="rule-no">C</span>
+          <h3>Messages ≠ evidence</h3>
+          <p>WhatsApp forwards, rumours and self-reported claims are never cited, even if they quote numbers.</p>
+          <div class="mini"><s>"bro all backlogs cleared"</s><b>Registrar · 1 backlog</b></div>
+        </article>
+        <article class="rule-card reveal tilt">
+          <span class="rule-no">D</span>
+          <h3>One strike is enough</h3>
+          <p>A proven disqualifier rules the student out. Missing or conflicting data means insufficient info.</p>
+          <div class="mini"><b class="bad">Ineligible</b><b class="warn">Insufficient</b></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section class="pipeline" id="how">
+      <div class="pipe-sticky">
+        <p class="eyebrow">02 — Pipeline</p>
+        <h2>From 30 records<br>to a verdict.</h2>
+        <div class="pipe-progress"><span id="pipe-bar"></span></div>
+        <p class="muted">AI and ML handle the messy text. The decision itself is plain code, so it's predictable and testable.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal" data-step="1"><span class="step-no">01</span><div><h3>Normalize</h3><p>Accepts records as a list, a map, or with extra metadata (type, status, source). Every record keeps its ID.</p><span class="tag">input</span></div></li>
+        <li class="step reveal" data-step="2"><span class="step-no">02</span><div><h3>Classify</h3><p>Policy, record, correction, message or noise. Keyword cues plus a Naive Bayes model trained on synthetic packets; Claude takes over in hybrid mode for hard packets.</p><span class="tag ml">ML</span><span class="tag ai">Claude</span></div></li>
+        <li class="step reveal" data-step="3"><span class="step-no">03</span><div><h3>Extract</h3><p>Pull criteria (CGPA ≥ 7.0, zero backlogs, attendance…) from policies, and facts from student records, with their source ID.</p><span class="tag">NLP</span></div></li>
+        <li class="step reveal" data-step="4"><span class="step-no">04</span><div><h3>Resolve</h3><p>Drop superseded drafts and corrected records, ignore unofficial messages, other students and other drives.</p><span class="tag">deterministic</span></div></li>
+        <li class="step reveal" data-step="5"><span class="step-no">05</span><div><h3>Decide &amp; cite</h3><p>Disqualifier first, then missing or conflicting data, else eligible. Then the smallest set of IDs that proves it.</p><span class="tag">≤ 5 IDs</span></div></li>
+      </ol>
+    </section>
+
+    <!-- PLAYGROUND -->
+    <section class="playground" id="playground">
+      <div class="section-head reveal">
+        <p class="eyebrow">03 — Playground</p>
+        <h2>Throw a packet at it.</h2>
+        <p class="muted">Pick a scenario, or edit the records yourself. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> runs the agent.</p>
+      </div>
+
+      <div class="chips" id="presets" role="list"></div>
+
+      <div class="pg-grid">
+        <!-- INPUT -->
+        <div class="panel glass" id="input-panel">
+          <div class="panel-head">
+            <h3>Case</h3>
+            <div class="seg" role="tablist" aria-label="Editor view">
+              <button class="on" data-view="list" role="tab" aria-selected="true">Records</button>
+              <button data-view="json" role="tab" aria-selected="false">JSON</button>
+            </div>
+          </div>
+          <div class="upload" id="upload" role="button" tabindex="0" aria-label="Upload a document to fill the records">
+            <input type="file" id="upload-input" accept=".pdf,.docx,.txt,.md,.csv,.json" multiple hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+            <div class="upload-text">
+              <b id="upload-title">Upload a document</b>
+              <small>PDF, Word, TXT, CSV or JSON. Or drop the file here. Records and the question fill in automatically.</small>
+            </div>
+          </div>
+          <label class="toggle upload-keep"><input type="checkbox" id="upload-keep"> keep current records (add the file's records below them)</label>
+          <label class="field">
+            <span>Question</span>
+            <input id="question" type="text" placeholder="Does Asha qualify for the Nexa drive?" autocomplete="off">
+          </label>
+          <div class="cc" id="cc">
+            <label class="cc-toggle">
+              <input type="checkbox" id="cc-on">
+              <span class="cc-switch" aria-hidden="true"></span>
+              <span class="cc-title">Custom CGPA cutoff</span>
+            </label>
+            <div class="cc-body">
+              <select id="cc-op" aria-label="Comparison">
+                <option value="&gt;=">at least</option>
+                <option value="&gt;">more than</option>
+              </select>
+              <input id="cc-range" type="range" min="5" max="10" step="0.1" value="7" aria-label="CGPA cutoff slider">
+              <input id="cc-val" type="number" min="0" max="10" step="0.1" value="7.0" aria-label="CGPA cutoff">
+            </div>
+            <small class="cc-note">Replaces the CGPA rule written in the policy records. Other rules still come from the policy.</small>
+          </div>
+          <div class="docs-meta"><span id="doc-count">0 records</span><button class="link" id="add-doc">+ Add record</button></div>
+          <div class="docs" id="docs"></div>
+          <textarea id="json" class="json hidden" spellcheck="false" aria-label="Case JSON"></textarea>
+
+          <div class="run-bar">
+            <div class="seg mode" role="radiogroup" aria-label="Engine mode">
+              <button class="on" data-mode="rules" title="Keyword rules + Naive Bayes classifier. Free and instant.">Rules + ML</button>
+              <button data-mode="hybrid" title="Rules first; Claude re-reads only hard packets.">Hybrid AI</button>
+              <button data-mode="ai" title="Claude annotates every record; code still decides.">Claude</button>
+            </div>
+            <button class="btn primary run magnetic" id="run" data-cursor="Run"><span>Run agent</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+
+        <!-- OUTPUT -->
+        <div class="panel glass" id="output-panel" aria-live="polite">
+          <div class="empty" id="empty">
+            <div class="empty-orb"></div>
+            <p>Run a case to see the verdict, the cited records and the score.</p>
+          </div>
+          <div class="result hidden" id="result">
+            <div class="verdict-row">
+              <div>
+                <span class="label">Decision</span>
+                <div class="verdict" id="verdict">—</div>
+              </div>
+              <div class="score" id="score-box">
+                <span class="label">Score</span>
+                <div class="score-num"><b id="score">0</b><span>/100</span></div>
+                <small id="score-detail"></small>
+              </div>
+            </div>
+            <p class="reason" id="reason"></p>
+            <div class="evidence">
+              <span class="label">Evidence cited</span>
+              <div class="ev-chips" id="ev"></div>
+            </div>
+            <div class="criteria">
+              <span class="label">Criteria check</span>
+              <table id="crit"><thead><tr><th>Requirement</th><th>Value</th><th>Source</th><th></th></tr></thead><tbody></tbody></table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="records-head reveal">
+        <h3>Every record, explained</h3>
+        <div class="legend">
+          <span class="lg cited">cited</span><span class="lg policy">policy used</span><span class="lg record">record used</span>
+          <span class="lg superseded">superseded</span><span class="lg unofficial">unofficial</span>
+          <label class="toggle"><input type="checkbox" id="show-irr"> show irrelevant</label>
+        </div>
+      </div>
+      <div class="records" id="records"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-big">Context<br>War</div>
+    <div class="footer-meta">
+      <span>Built for a fictional campus placement office.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="/scene.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

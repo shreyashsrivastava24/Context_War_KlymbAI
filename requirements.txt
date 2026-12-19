@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn>=0.29
+pytest>=8
+httpx>=0.27
+# reads uploaded PDF files
+pypdf>=4
+# optional: enables Hybrid AI / Claude modes
+anthropic
