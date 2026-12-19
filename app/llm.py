@@ -1,13 +1,13 @@
-"""Optional LLM annotator (Gemini or Claude).
+"""Optional LLM annotator (Gemini only).
 
 The LLM reads the whole packet and returns, per record, a structured annotation
 (kind, official?, draft/final, which records it replaces, extracted facts and criteria).
 The deterministic resolver in engine.py then makes the decision, so the LLM never
 picks the answer directly - it only turns messy prose into structured data.
 
-Provider: Gemini when GEMINI_API_KEY (or GOOGLE_API_KEY) is set - via env or a `.env` file in the
-project root - otherwise Claude when the `anthropic` package is installed and credentials are available.
-Force one with CONTEXT_WAR_PROVIDER=gemini|claude. Any failure falls back to the rule annotator.
+Provider: Gemini, enabled only when GEMINI_API_KEY (or GOOGLE_API_KEY) is set - via env or a `.env`
+file in the project root. Without a key AI is off and the app uses rules + ML.
+Any failure falls back to the rule annotator.
 """
 from __future__ import annotations
 
@@ -34,8 +34,8 @@ def _load_dotenv() -> None:
 _load_dotenv()
 
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-PROVIDER = os.environ.get("CONTEXT_WAR_PROVIDER", "gemini" if GEMINI_KEY else "claude").lower()
-MODEL = os.environ.get("CONTEXT_WAR_MODEL") or ("gemini-2.5-flash" if PROVIDER == "gemini" else "claude-opus-5-5")
+PROVIDER = "gemini"
+MODEL = os.environ.get("CONTEXT_WAR_MODEL") or "gemini-2.5-flash"
 
 SYSTEM = """You annotate records for a campus placement office. You never decide eligibility yourself.
 For every record return exactly one annotation:
@@ -82,16 +82,7 @@ SCHEMA = {
     "additionalProperties": False,
 }
 
-_client = None
 _status = {"available": None, "error": None}
-
-
-def _get_client():
-    global _client
-    if _client is None:
-        import anthropic  # noqa: F401  (ImportError -> AI disabled)
-        _client = anthropic.Anthropic()
-    return _client
 
 
 def _gemini_schema(node):
@@ -131,34 +122,12 @@ def _ask_gemini(question: str, packet: str) -> dict:
     return json.loads(text)
 
 
-def _ask_claude(question: str, packet: str) -> dict:
-    client = _get_client()
-    resp = client.beta.messages.create(
-        model=MODEL,
-        max_tokens=16000,
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
-        system=SYSTEM,
-        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
-        messages=[{"role": "user", "content": f"Question: {question}\n\nRecords:\n{packet}"}],
-    )
-    if resp.stop_reason == "refusal":
-        raise RuntimeError("model declined the request")
-    return json.loads("".join(b.text for b in resp.content if b.type == "text"))
-
-
 def available() -> bool:
-    if _status["available"] is None and PROVIDER == "gemini":
+    if _status["available"] is None:
         if GEMINI_KEY:
             _status["available"] = True
         else:
             _status["available"], _status["error"] = False, "GEMINI_API_KEY not set"
-    if _status["available"] is None:
-        try:
-            import anthropic  # noqa: F401
-            _status["available"] = True
-        except Exception as e:  # pragma: no cover
-            _status["available"], _status["error"] = False, f"anthropic package not installed ({e.__class__.__name__})"
     return bool(_status["available"])
 
 
@@ -185,8 +154,7 @@ def annotate_llm(question: str):
         annotate_rules(docs)  # baseline + ML probabilities, kept if the LLM fails
         try:
             packet = "\n".join(f"[{d.id}] {d.text}" for d in docs)
-            ask = _ask_gemini if PROVIDER == "gemini" else _ask_claude
-            data = ask(question, packet)
+            data = _ask_gemini(question, packet)
         except Exception as e:
             _status["error"] = f"{e.__class__.__name__}: {e}"[:300]
             for d in docs:

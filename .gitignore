@@ -1,3 +1,8 @@
+# secrets: Gemini API key and other env files (never commit)
 .env
+.env.*
+!.env.example
+*.key
+gemini_key*
 __pycache__/
 .pytest_cache/

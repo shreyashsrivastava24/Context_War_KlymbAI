@@ -23,18 +23,18 @@ POST /api/context-war?mode=rules|hybrid|ai
 | Step | What | Tech |
 |---|---|---|
 | Normalize | list / map / metadata inputs | Python |
-| Classify | policy, record, correction, message, other | keyword cues + Naive Bayes (`app/ml.py`), Claude in AI modes (`app/llm.py`) |
+| Classify | policy, record, correction, message, other | keyword cues + Naive Bayes (`app/ml.py`), Gemini in AI modes (`app/llm.py`) |
 | Extract | criteria from policies, facts from records | regex NLP (`app/engine.py`) |
 | Resolve | final > draft, correction > record, messages ignored | deterministic |
 | Decide | disqualifier → ineligible; missing/conflict → insufficient; else eligible | deterministic |
 | Cite | minimal cover, max 5 IDs | greedy set cover |
 
-Claude only turns prose into structured annotations; the decision is always made by code.
+Gemini only turns prose into structured annotations; the decision is always made by code.
 
 ## AI modes
 
-`hybrid` (default) runs rules first and asks Claude only for hard packets. It needs the `anthropic`
-package and credentials: `ant auth login` (or set `ANTHROPIC_API_KEY`). Without them it silently uses rules + ML.
+`hybrid` (default) runs rules first and asks Gemini only for hard packets. It needs `GEMINI_API_KEY`
+(env var or `.env`). Without it AI is off and the app uses rules + ML.
 
 ## Tests
 

@@ -7,7 +7,7 @@ Pipeline:
   4. decide      - disqualifier first, then missing / conflict, else eligible
   5. evidence    - smallest set of IDs that proves the decision (max 5)
 
-The annotate step can be replaced by the Claude-based annotator (llm.py);
+The annotate step can be replaced by the Gemini-based annotator (llm.py);
 steps 3-5 are always deterministic so the decision is reproducible.
 """
 from __future__ import annotations
