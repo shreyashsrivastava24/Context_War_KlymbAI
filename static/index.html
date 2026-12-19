@@ -102,7 +102,7 @@
       </div>
       <ol class="steps">
         <li class="step reveal" data-step="1"><span class="step-no">01</span><div><h3>Normalize</h3><p>Accepts records as a list, a map, or with extra metadata (type, status, source). Every record keeps its ID.</p><span class="tag">input</span></div></li>
-        <li class="step reveal" data-step="2"><span class="step-no">02</span><div><h3>Classify</h3><p>Policy, record, correction, message or noise. Keyword cues plus a Naive Bayes model trained on synthetic packets; Claude takes over in hybrid mode for hard packets.</p><span class="tag ml">ML</span><span class="tag ai">Claude</span></div></li>
+        <li class="step reveal" data-step="2"><span class="step-no">02</span><div><h3>Classify</h3><p>Policy, record, correction, message or noise. Keyword cues plus a Naive Bayes model trained on synthetic packets; Gemini takes over in hybrid mode for hard packets.</p><span class="tag ml">ML</span><span class="tag ai">Gemini</span></div></li>
         <li class="step reveal" data-step="3"><span class="step-no">03</span><div><h3>Extract</h3><p>Pull criteria (CGPA ≥ 7.0, zero backlogs, attendance…) from policies, and facts from student records, with their source ID.</p><span class="tag">NLP</span></div></li>
         <li class="step reveal" data-step="4"><span class="step-no">04</span><div><h3>Resolve</h3><p>Drop superseded drafts and corrected records, ignore unofficial messages, other students and other drives.</p><span class="tag">deterministic</span></div></li>
         <li class="step reveal" data-step="5"><span class="step-no">05</span><div><h3>Decide &amp; cite</h3><p>Disqualifier first, then missing or conflicting data, else eligible. Then the smallest set of IDs that proves it.</p><span class="tag">≤ 5 IDs</span></div></li>
@@ -165,8 +165,8 @@
           <div class="run-bar">
             <div class="seg mode" role="radiogroup" aria-label="Engine mode">
               <button class="on" data-mode="rules" title="Keyword rules + Naive Bayes classifier. Free and instant.">Rules + ML</button>
-              <button data-mode="hybrid" title="Rules first; Claude re-reads only hard packets.">Hybrid AI</button>
-              <button data-mode="ai" title="Claude annotates every record; code still decides.">Claude</button>
+              <button data-mode="hybrid" title="Rules first; Gemini re-reads only hard packets.">Hybrid AI</button>
+              <button data-mode="ai" title="Gemini annotates every record; code still decides.">Gemini</button>
             </div>
             <button class="btn primary run magnetic" id="run" data-cursor="Run"><span>Run agent</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </div>

@@ -125,11 +125,11 @@ function toast(msg, err = false) {
 /* ------------------------------------------------------------------ health */
 fetch("/api/health").then((r) => r.json()).then((h) => {
   state.aiAvailable = !!h.ai?.available;
-  state.aiName = h.ai?.provider === "gemini" ? "Gemini" : "Claude";
+  state.aiName = "Gemini";
   const pill = $("#ai-pill");
   pill.classList.add(state.aiAvailable ? "on" : "off");
   pill.querySelector("b").textContent = state.aiAvailable ? `AI · ${h.ai.model}` : "AI off · rules + ML";
-  pill.title = state.aiAvailable ? `${state.aiName} is available for hybrid / AI modes` : (h.ai?.error || "Set GEMINI_API_KEY in .env, or install anthropic and sign in");
+  pill.title = state.aiAvailable ? `${state.aiName} is available for hybrid / AI modes` : (h.ai?.error || "Set GEMINI_API_KEY to enable AI");
   if (!state.aiAvailable) $$('.mode button:not([data-mode="rules"])').forEach((b) => { b.disabled = true; b.title += " (needs an AI key: GEMINI_API_KEY in .env)"; });
   if (state.aiAvailable) { const b = $('.mode button[data-mode="ai"]'); if (b) b.textContent = state.aiName; }
 }).catch(() => {});
